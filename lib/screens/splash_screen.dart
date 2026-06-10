@@ -30,30 +30,45 @@ class _SplashScreenState extends State<SplashScreen> {
     if (kDebugMode) {
       print("hii brother");
     }
-    return
-      Scaffold(
-        body: Center(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
 
-              Image(image: AssetImage("assets/images/quote.jpg"),fit: BoxFit.cover,height: 240,width: 180,),
-              SizedBox(height: 28,),
-              Text(
-                "Find Your Daily Motivation",
-                style: TextStyle(
-                  color: Colors.black,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              SizedBox(height: 50,),
-              SpinKitThreeBounce(color: Colors.deepPurple,size: 20,)
-            ],
+    return Scaffold(
+      body: Stack(
+        children: [
+
+          // Background Image
+          Image.asset(
+            "assets/images/quote.jpg",
+            fit: BoxFit.cover,
+            height: double.infinity,
+            width: double.infinity,
           ),
-        ),
 
-      );
+          // Center Content
+          Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  "Find Your Daily Motivation",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+
+                SizedBox(height: 50),
+
+                SpinKitThreeBounce(
+                  color: Colors.deepPurple,
+                  size: 20,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
